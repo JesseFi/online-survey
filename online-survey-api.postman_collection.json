@@ -1,0 +1,582 @@
+{
+	"info": {
+		"_postman_id": "06c51edc-9ed7-42ce-a70e-cc3693bf60ef",
+		"name": "online-survey-api",
+		"description": "Collection com dados reais simulados para testes da API de Pesquisas",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "27712311"
+	},
+	"item": [
+		{
+			"name": "Surveys",
+			"item": [
+				{
+					"name": "Listar pesquisas",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/surveys",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"surveys"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar pesquisas ativas",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/surveys/active",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"surveys",
+								"active"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Buscar pesquisa por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/surveys/{{surveyId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"surveys",
+								"{{surveyId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Buscar detalhes da pesquisa",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/surveys/{{surveyId}}/details",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"surveys",
+								"{{surveyId}}",
+								"details"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Criar pesquisa",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Pesquisa de Satisfação do Cliente\",\n  \"description\": \"Avaliação da experiência geral com o serviço prestado\",\n  \"startDate\": \"2025-01-01\",\n  \"endDate\": \"2025-12-31\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/surveys",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"surveys"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Atualizar pesquisa",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Pesquisa de Satisfação 2025\",\n  \"description\": \"Pesquisa atualizada para o ano de 2025\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/surveys/{{surveyId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"surveys",
+								"{{surveyId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remover pesquisa",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/surveys/{{surveyId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"surveys",
+								"{{surveyId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Publicar pesquisa",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/surveys/{{surveyId}}/publish",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"surveys",
+								"{{surveyId}}",
+								"publish"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Encerrar pesquisa",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/surveys/{{surveyId}}/close",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"surveys",
+								"{{surveyId}}",
+								"close"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Questions",
+			"item": [
+				{
+					"name": "Listar perguntas da pesquisa",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/surveys/{{surveyId}}/questions",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"surveys",
+								"{{surveyId}}",
+								"questions"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Buscar pergunta por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/surveys/{{surveyId}}/questions/{{questionId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"surveys",
+								"{{surveyId}}",
+								"questions",
+								"{{questionId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Criar pergunta",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"statement\": \"Como você avalia nosso atendimento?\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/surveys/{{surveyId}}/questions",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"surveys",
+								"{{surveyId}}",
+								"questions"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Atualizar pergunta",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"text\": \"Como você avalia a qualidade do atendimento recebido?\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/surveys/{{surveyId}}/questions/{{questionId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"surveys",
+								"{{surveyId}}",
+								"questions",
+								"{{questionId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remover pergunta",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/surveys/{{surveyId}}/questions/{{questionId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"surveys",
+								"{{surveyId}}",
+								"questions",
+								"{{questionId}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Alternatives",
+			"item": [
+				{
+					"name": "Listar alternativas",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/questions/{{questionId}}/alternatives",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"questions",
+								"{{questionId}}",
+								"alternatives"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Buscar alternativa por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/questions/{{questionId}}/alternatives/{{alternativeId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"questions",
+								"{{questionId}}",
+								"alternatives",
+								"{{alternativeId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Criar alternativa",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"description\": \"Ruim\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/questions/{{questionId}}/alternatives",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"questions",
+								"{{questionId}}",
+								"alternatives"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Atualizar alternativa",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"description\": \"Muito bom\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/questions/{{questionId}}/alternatives/{{alternativeId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"questions",
+								"{{questionId}}",
+								"alternatives",
+								"{{alternativeId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remover alternativa",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/questions/{{questionId}}/alternatives/{{alternativeId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"questions",
+								"{{questionId}}",
+								"alternatives",
+								"{{alternativeId}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Answers",
+			"item": [
+				{
+					"name": "Buscar resposta por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/answers/{{answerId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"answers",
+								"{{answerId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar respostas por pergunta",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/answers/by-question/{{questionId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"answers",
+								"by-question",
+								"{{questionId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Registrar resposta",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"surveyId\": \"50C4DC7A-CD9F-4831-9CA4-8A7A6A6FD71A\",\n  \"questionId\": \"AEB39990-D415-4B5E-82D5-FF0791B013ED\",\n  \"alternativeId\": \"C13D21FE-C0EB-47C3-847D-2D9859340A5D\",\n  \"answerText\": \"\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/answers",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"answers"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remover resposta",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/answers/{{answerId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"answers",
+								"{{answerId}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:5120"
+		},
+		{
+			"key": "surveyId",
+			"value": "11111111-1111-1111-1111-111111111111"
+		},
+		{
+			"key": "questionId",
+			"value": "22222222-2222-2222-2222-222222222222"
+		},
+		{
+			"key": "alternativeId",
+			"value": "33333333-3333-3333-3333-333333333333"
+		},
+		{
+			"key": "answerId",
+			"value": "44444444-4444-4444-4444-444444444444"
+		}
+	]
+}

@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="OnlineSurvey.Application/OnlineSurvey.Application.csproj" Id="af6fdd00-36c1-43d0-a542-7a367b2ef9e5" />
+  <Project Path="OnlineSurvey.Data/OnlineSurvey.Data.csproj" Id="5404b0b4-70ce-4e9b-b070-f076fc2f4ca2" />
+  <Project Path="OnlineSurvey.Domain/OnlineSurvey.Domain.csproj" Id="5081d0a2-a1cd-4d71-bfbf-a3040b26dbfb" />
+  <Project Path="OnlineSurvey/OnlineSurvey.Api.csproj" />
+</Solution>
