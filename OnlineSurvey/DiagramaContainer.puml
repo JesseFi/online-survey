@@ -1,0 +1,32 @@
+@startuml OnlineSurvey_Container_Diagram
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+LAYOUT_WITH_LEGEND()
+
+title Diagrama de Container - Sistema OnlineSurvey (C4 Model)
+
+Person(administrador, "Administrador", "Cria e gerencia pesquisas")
+Person(usuario, "Usuário", "Responde pesquisas")
+
+System_Boundary(onlinesurvey_system, "OnlineSurvey System") {
+    Container(web_api, "Web API", ".NET 9, ASP.NET Core", "Fornece endpoints REST para todas as operações do sistema. Gerencia surveys, questions, alternatives e answers através de controllers")
+    
+    Container(application, "Application Layer", ".NET 9", "Contém a lógica de negócio através de Services. Valida regras, coordena operações e mapeia entre entities e DTOs")
+    
+    Container(domain, "Domain Layer", ".NET 9", "Define as entidades do domínio (Survey, Question, Alternative, Answer) e regras fundamentais como o enum SurveyStatus")
+    
+    Container(data, "Data Layer", ".NET 9, Entity Framework Core", "Gerencia a persistência dos dados usando EF Core como ORM. Contém o DbContext e as Migrations do banco de dados")
+    
+    ContainerDb(database, "Database", "SQLite", "Armazena todos os dados do sistema: surveys, questions, alternatives e answers com seus relacionamentos")
+}
+
+Rel(administrador, web_api, "Gerencia pesquisas", "HTTPS/JSON [POST, PUT, DELETE, GET]")
+Rel(usuario, web_api, "Responde pesquisas", "HTTPS/JSON [POST, GET]")
+
+Rel(web_api, application, "Chama métodos dos Services", "Chamadas diretas via DI")
+Rel(application, domain, "Usa entidades e enums do domínio", "Referência de projeto")
+Rel(application, data, "Acessa dados via DbContext", "EF Core LINQ Queries")
+Rel(data, domain, "Mapeia entidades para tabelas", "EF Core Mappings")
+Rel(data, database, "Lê e escreve dados", "EF Core Provider SQLite")
+
+@enduml

@@ -1,0 +1,18 @@
+@startuml OnlineSurvey_Context_Diagram
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+LAYOUT_WITH_LEGEND()
+
+title Diagrama de Contexto - Sistema OnlineSurvey (C4 Model)
+
+Person(administrador, "Administrador", "Pessoa responsável por criar e gerenciar pesquisas no sistema")
+
+Person(usuario, "Usuário/Respondente", "Pessoa que responde às pesquisas publicadas")
+
+System(onlinesurvey, "OnlineSurvey System", "Sistema de gerenciamento de pesquisas online que permite criar surveys, coletar respostas e visualizar estatísticas em tempo real")
+
+Rel(administrador, onlinesurvey, "Cria e gerencia pesquisas, visualiza estatísticas", "HTTPS/JSON")
+
+Rel(usuario, onlinesurvey, "Responde pesquisas publicadas", "HTTPS/JSON")
+
+@enduml

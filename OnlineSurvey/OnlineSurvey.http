@@ -1,0 +1,6 @@
+@OnlineSurveyOne_HostAddress = http://localhost:5120
+
+GET {{OnlineSurveyOne_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
