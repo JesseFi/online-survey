@@ -216,9 +216,9 @@ OnlineSurvey/
 
 ## 📚 Documentação
 
-- **[ArquiteturaOnlineSurvey.md](ArquiteturaOnlineSurvey.md)** - Documentação arquitetural completa
-- **[Diagrama de Contexto - C4 Model](DiagramaContexto/)** - Diagramas de contexto
-- **[Diagrama de Container - C4 Model](DiagramaContainer/)** - Diagrama de container
+- **[ArquiteturaOnlineSurvey.md](OnlineSurvey/ArquiteturaOnlineSurvey.md)** - Documentação arquitetural completa
+- **[Diagrama de Contexto - C4 Model](OnlineSurvey/DiagramaContexto.puml)** - Diagramas de contexto
+- **[Diagrama de Container - C4 Model](OnlineSurvey/DiagramaContainer.puml)** - Diagrama de container
 - **Swagger UI** - Documentação interativa em `/swagger`
 
 ---
